@@ -19,13 +19,14 @@ interface ReceitaDao {
     @Query("SELECT * FROM receitas WHERE id = :id")
     suspend fun buscar(id: Long): ReceitaEntity?
 
-    @Query("SELECT id FROM receitas WHERE idOrigem = :idOrigem")
-    fun observarIdPorOrigem(idOrigem: String): Flow<Long?>
+    // A coluna "idOrigem" guarda o campo idTheMealDb da entidade
+    @Query("SELECT id FROM receitas WHERE idOrigem = :idTheMealDb")
+    fun observarIdPorTheMealDb(idTheMealDb: String): Flow<Long?>
 
-    @Query("SELECT id FROM receitas WHERE idOrigem = :idOrigem")
-    suspend fun buscarIdPorOrigem(idOrigem: String): Long?
+    @Query("SELECT id FROM receitas WHERE idOrigem = :idTheMealDb")
+    suspend fun buscarIdPorTheMealDb(idTheMealDb: String): Long?
 
-    /** Retorna -1 se a receita já existir (mesmo idOrigem). */
+    /** Retorna -1 se a receita já existir (mesmo idTheMealDb). */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun inserir(receita: ReceitaEntity): Long
 

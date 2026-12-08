@@ -1,9 +1,7 @@
 package br.com.cadernodereceitas.data.remoto
 
-import br.com.cadernodereceitas.model.Categoria
 import br.com.cadernodereceitas.model.DetalheDescoberta
 import br.com.cadernodereceitas.model.Ingrediente
-import br.com.cadernodereceitas.model.Receita
 import br.com.cadernodereceitas.model.ReceitaDescoberta
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -58,21 +56,9 @@ fun MealDto.paraDetalhe() = DetalheDescoberta(
     fotoUrl = fotoUrl,
     categoria = categoria,
     origem = area,
-    ingredientes = ingredientes.map { (nome, medida) -> Ingrediente(nome, medida) },
+    ingredientes = ingredientes.map { (nome, medida) -> Ingrediente(nome, medida ?: Ingrediente.A_GOSTO) },
     passos = instrucoes.orEmpty()
         .lines()
         .map { it.trim() }
         .filter { it.isNotEmpty() && !linhaSoNumeracao.matches(it) },
-)
-
-/** Converte a receita encontrada em uma receita do caderno, pronta para ser salva. */
-fun DetalheDescoberta.paraReceita() = Receita(
-    nome = nome,
-    categoria = if (categoria.equals("Dessert", ignoreCase = true)) Categoria.DOCES else Categoria.SALGADOS,
-    tempoPreparoMin = null,
-    rendimento = null,
-    ingredientes = ingredientes,
-    passos = passos,
-    foto = fotoUrl,
-    idOrigem = id,
 )

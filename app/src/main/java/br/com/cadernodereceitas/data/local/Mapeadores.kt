@@ -9,12 +9,12 @@ fun ReceitaEntity.paraModelo() = Receita(
     categoria = categoria,
     tempoPreparoMin = tempoPreparoMin,
     rendimento = rendimento,
-    ingredientes = ingredientes.map { Ingrediente(it.nome, it.quantidade) },
+    ingredientes = ingredientes.map { Ingrediente(it.nome, it.quantidade ?: Ingrediente.A_GOSTO) },
     passos = passos,
     dica = dica,
     favorita = favorita,
-    foto = foto,
-    idOrigem = idOrigem,
+    fotoUrl = fotoUrl,
+    idTheMealDb = idTheMealDb,
 )
 
 fun Receita.paraEntidade() = ReceitaEntity(
@@ -27,6 +27,6 @@ fun Receita.paraEntidade() = ReceitaEntity(
     passos = passos,
     dica = dica,
     favorita = favorita,
-    foto = foto,
-    idOrigem = idOrigem,
+    fotoUrl = fotoUrl,
+    idTheMealDb = idTheMealDb,
 )

@@ -156,7 +156,7 @@ fun FormularioTela(estado: FormularioUiState, acoes: AcoesFormulario) {
                 modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                CampoFoto(estado.foto, acoes.onEscolherFoto, acoes.onRemoverFoto)
+                CampoFoto(estado.fotoUrl, acoes.onEscolherFoto, acoes.onRemoverFoto)
 
                 OutlinedTextField(
                     value = estado.nome,
@@ -277,8 +277,8 @@ fun FormularioTela(estado: FormularioUiState, acoes: AcoesFormulario) {
 }
 
 @Composable
-private fun CampoFoto(foto: String?, onEscolher: () -> Unit, onRemover: () -> Unit) {
-    if (foto == null) {
+private fun CampoFoto(fotoUrl: String?, onEscolher: () -> Unit, onRemover: () -> Unit) {
+    if (fotoUrl == null) {
         OutlinedButton(onClick = onEscolher, modifier = Modifier.fillMaxWidth()) {
             Icon(painterResource(R.drawable.ic_foto), contentDescription = null)
             Spacer(Modifier.size(8.dp))
@@ -288,7 +288,7 @@ private fun CampoFoto(foto: String?, onEscolher: () -> Unit, onRemover: () -> Un
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         AsyncImage(
-            model = foto,
+            model = fotoUrl,
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

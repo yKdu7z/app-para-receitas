@@ -47,7 +47,7 @@ import coil3.compose.AsyncImage
  */
 @Composable
 fun CapaReceita(
-    foto: String?,
+    fotoUrl: String?,
     nome: String,
     categoria: Categoria,
     modifier: Modifier = Modifier,
@@ -67,9 +67,9 @@ fun CapaReceita(
             style = MaterialTheme.typography.titleLarge,
             color = Color.White,
         )
-        if (foto != null) {
+        if (fotoUrl != null) {
             AsyncImage(
-                model = foto,
+                model = fotoUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),

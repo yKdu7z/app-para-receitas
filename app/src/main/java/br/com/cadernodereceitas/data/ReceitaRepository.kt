@@ -24,7 +24,7 @@ import java.util.UUID
 interface ReceitaRepository {
     fun observarReceitas(): Flow<List<Receita>>
     fun observarReceita(id: Long): Flow<Receita?>
-    fun observarIdNoCaderno(idOrigem: String): Flow<Long?>
+    fun observarIdNoCaderno(idTheMealDb: String): Flow<Long?>
     suspend fun buscarReceita(id: Long): Receita?
 
     /** Insere (id = 0) ou atualiza a receita e devolve o id dela no caderno. */
@@ -54,8 +54,8 @@ class ReceitaRepositoryRoom(
     override fun observarReceita(id: Long): Flow<Receita?> =
         dao.observar(id).map { it?.paraModelo() }
 
-    override fun observarIdNoCaderno(idOrigem: String): Flow<Long?> =
-        dao.observarIdPorOrigem(idOrigem)
+    override fun observarIdNoCaderno(idTheMealDb: String): Flow<Long?> =
+        dao.observarIdPorTheMealDb(idTheMealDb)
 
     override suspend fun buscarReceita(id: Long): Receita? = dao.buscar(id)?.paraModelo()
 
@@ -63,15 +63,15 @@ class ReceitaRepositoryRoom(
         if (receita.id == 0L) {
             val id = dao.inserir(receita.paraEntidade())
             // Já estava no caderno: devolve o id existente em vez de duplicar
-            if (id == -1L && receita.idOrigem != null) {
-                return dao.buscarIdPorOrigem(receita.idOrigem) ?: id
+            if (id == -1L && receita.idTheMealDb != null) {
+                return dao.buscarIdPorTheMealDb(receita.idTheMealDb) ?: id
             }
             return id
         }
 
         val anterior = dao.buscar(receita.id)
         dao.atualizar(receita.paraEntidade())
-        if (anterior?.foto != receita.foto) apagarFotoLocal(anterior?.foto)
+        if (anterior?.fotoUrl != receita.fotoUrl) apagarFotoLocal(anterior?.fotoUrl)
         return receita.id
     }
 
@@ -80,7 +80,7 @@ class ReceitaRepositoryRoom(
     override suspend fun excluir(id: Long) {
         val receita = dao.buscar(id)
         dao.excluir(id)
-        apagarFotoLocal(receita?.foto)
+        apagarFotoLocal(receita?.fotoUrl)
     }
 
     override suspend fun importarFoto(uri: Uri): String = withContext(io) {
@@ -100,8 +100,8 @@ class ReceitaRepositoryRoom(
     }
 
     // Só apaga fotos copiadas para a pasta do app; URLs da internet não são arquivos nossos
-    private suspend fun apagarFotoLocal(foto: String?) {
-        if (foto == null || !foto.startsWith("file:")) return
-        withContext(io) { Uri.parse(foto).path?.let { File(it).delete() } }
+    private suspend fun apagarFotoLocal(fotoUrl: String?) {
+        if (fotoUrl == null || !fotoUrl.startsWith("file:")) return
+        withContext(io) { Uri.parse(fotoUrl).path?.let { File(it).delete() } }
     }
 }

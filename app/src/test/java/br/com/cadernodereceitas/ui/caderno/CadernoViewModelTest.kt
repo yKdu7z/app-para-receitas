@@ -31,8 +31,8 @@ private class ReceitaRepositoryFake(iniciais: List<Receita>) : ReceitaRepository
         if (falhar) flow { throw IllegalStateException("banco indisponível") } else receitas
 
     override fun observarReceita(id: Long) = receitas.map { lista -> lista.find { it.id == id } }
-    override fun observarIdNoCaderno(idOrigem: String) =
-        receitas.map { lista -> lista.find { it.idOrigem == idOrigem }?.id }
+    override fun observarIdNoCaderno(idTheMealDb: String) =
+        receitas.map { lista -> lista.find { it.idTheMealDb == idTheMealDb }?.id }
     override suspend fun buscarReceita(id: Long) = receitas.value.find { it.id == id }
     override suspend fun salvar(receita: Receita) = receita.id
     override suspend fun alternarFavorita(id: Long) = receitas.update { lista ->

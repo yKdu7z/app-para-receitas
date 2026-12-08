@@ -6,8 +6,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import br.com.cadernodereceitas.data.DescobertaRepository
 import br.com.cadernodereceitas.data.ReceitaRepository
-import br.com.cadernodereceitas.data.remoto.paraReceita
 import br.com.cadernodereceitas.model.DetalheDescoberta
+import br.com.cadernodereceitas.model.paraReceita
 import br.com.cadernodereceitas.ui.container
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job

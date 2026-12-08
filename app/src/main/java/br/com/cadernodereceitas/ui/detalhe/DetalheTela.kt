@@ -208,10 +208,10 @@ private fun ConteudoReceita(
         // Em telas largas o texto fica centralizado com largura confortável de leitura
         val larguraMaxima = Modifier.widthIn(max = 640.dp).fillMaxWidth()
 
-        if (receita.foto != null) {
+        if (receita.fotoUrl != null) {
             item {
                 AsyncImage(
-                    model = receita.foto,
+                    model = receita.fotoUrl,
                     contentDescription = stringResource(R.string.foto_da_receita, receita.nome),
                     contentScale = ContentScale.Crop,
                     // Altura limitada para a foto não ocupar a tela inteira com o celular deitado
@@ -230,7 +230,7 @@ private fun ConteudoReceita(
                 Text(
                     text = stringResource(receita.categoria.rotulo).uppercase(),
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (receita.foto == null) corCategoria else MaterialTheme.colorScheme.primary,
+                    color = if (receita.fotoUrl == null) corCategoria else MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(receita.nome, style = MaterialTheme.typography.headlineMedium)
@@ -287,7 +287,7 @@ private fun ConteudoReceita(
             }
         }
 
-        if (receita.idOrigem != null) {
+        if (receita.idTheMealDb != null) {
             item {
                 Spacer(Modifier.height(24.dp))
                 Text(
@@ -326,7 +326,7 @@ private fun LinhaIngrediente(
             modifier = Modifier.weight(1f),
         )
         Text(
-            text = ingrediente.quantidade ?: stringResource(R.string.a_gosto),
+            text = ingrediente.quantidade,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textDecoration = decoracao,
@@ -340,8 +340,7 @@ private fun compartilhar(context: Context, receita: Receita) {
         appendLine()
         appendLine(context.getString(R.string.ingredientes))
         receita.ingredientes.forEach { ingrediente ->
-            val quantidade = ingrediente.quantidade ?: context.getString(R.string.a_gosto)
-            appendLine("• ${ingrediente.nome} — $quantidade")
+            appendLine("• ${ingrediente.nome} — ${ingrediente.quantidade}")
         }
         appendLine()
         appendLine(context.getString(R.string.modo_preparo))

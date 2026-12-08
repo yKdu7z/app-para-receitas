@@ -29,7 +29,7 @@ data class FormularioUiState(
     val ingredientes: List<CampoIngrediente> = listOf(CampoIngrediente(chave = 0)),
     val passos: String = "",
     val dica: String = "",
-    val foto: String? = null,
+    val fotoUrl: String? = null,
     val erros: ErrosFormulario = ErrosFormulario(),
     // Mensagem geral mostrada perto do botão salvar
     @StringRes val aviso: Int? = null,
@@ -46,7 +46,7 @@ class FormularioViewModel(
     private val _uiState = MutableStateFlow(FormularioUiState(carregando = idReceita != null, editando = idReceita != null))
     val uiState: StateFlow<FormularioUiState> = _uiState.asStateFlow()
 
-    // Mantém favorita e idOrigem da receita original ao editar
+    // Mantém favorita e idTheMealDb da receita original ao editar
     private var original: Receita? = null
     private var proximaChave = 1L
 
@@ -67,11 +67,13 @@ class FormularioViewModel(
                     tempo = receita.tempoPreparoMin?.toString().orEmpty(),
                     rendimento = receita.rendimento.orEmpty(),
                     ingredientes = receita.ingredientes.map {
-                        CampoIngrediente(proximaChave++, it.quantidade.orEmpty(), it.nome)
+                        // "a gosto" volta a ser o campo vazio, como o usuário deixou ao cadastrar
+                        val quantidade = if (it.quantidade == Ingrediente.A_GOSTO) "" else it.quantidade
+                        CampoIngrediente(proximaChave++, quantidade, it.nome)
                     }.ifEmpty { listOf(CampoIngrediente(proximaChave++)) },
                     passos = receita.passos.joinToString("\n"),
                     dica = receita.dica.orEmpty(),
-                    foto = receita.foto,
+                    fotoUrl = receita.fotoUrl,
                 )
             }
         }
@@ -116,8 +118,8 @@ class FormularioViewModel(
     fun escolherFoto(uri: Uri) {
         viewModelScope.launch {
             try {
-                val foto = repositorio.importarFoto(uri)
-                _uiState.update { it.copy(foto = foto, aviso = null) }
+                val fotoUrl = repositorio.importarFoto(uri)
+                _uiState.update { it.copy(fotoUrl = fotoUrl, aviso = null) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -126,7 +128,7 @@ class FormularioViewModel(
         }
     }
 
-    fun removerFoto() = _uiState.update { it.copy(foto = null) }
+    fun removerFoto() = _uiState.update { it.copy(fotoUrl = null) }
 
     fun salvar() {
         val estado = _uiState.value
@@ -146,12 +148,12 @@ class FormularioViewModel(
             rendimento = estado.rendimento.trim().ifEmpty { null },
             ingredientes = estado.ingredientes
                 .filter { it.nome.isNotBlank() }
-                .map { Ingrediente(it.nome.trim(), it.quantidade.trim().ifEmpty { null }) },
+                .map { Ingrediente(it.nome.trim(), it.quantidade.trim().ifEmpty { Ingrediente.A_GOSTO }) },
             passos = separarPassos(estado.passos),
             dica = estado.dica.trim().ifEmpty { null },
             favorita = original?.favorita ?: false,
-            foto = estado.foto,
-            idOrigem = original?.idOrigem,
+            fotoUrl = estado.fotoUrl,
+            idTheMealDb = original?.idTheMealDb,
         )
 
         _uiState.update { it.copy(salvando = true, erros = ErrosFormulario(), aviso = null) }

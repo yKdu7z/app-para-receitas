@@ -5,12 +5,27 @@ O usuário mantém o próprio caderno no celular (criar, editar, favoritar, excl
 marca os ingredientes conforme separa tudo antes do preparo e pode buscar ideias
 novas na internet (TheMealDB) para salvar no caderno e adaptar depois.
 
+> **Avaliação final (Jetpack Compose): branch `main`.**
+> A entrega parcial (Android Views com XML) está na tag `etapa-1`.
+
+## Pré-requisitos
+
+- [Android Studio](https://developer.android.com/studio) 2026.2 ou mais recente.
+- JDK 25 para executar o Gradle. **Não é preciso instalar nada:** o arquivo
+  `gradle/gradle-daemon-jvm.properties` faz o Gradle usar o JDK 25 que já vem com o Android Studio
+  ou baixá-lo automaticamente.
+- Emulador ou celular com Android 8.0 (API 26) ou superior.
+
 ## Como rodar
 
-1. Instale o [Android Studio](https://developer.android.com/studio) (2026.2 ou mais recente). Ele já traz o JDK necessário.
-2. Clone o repositório e abra a pasta no Android Studio (**File > Open**).
-3. Aguarde o *Gradle Sync* terminar (na primeira vez ele baixa o Gradle e as dependências).
-4. Selecione um emulador ou celular com Android 8.0 (API 26) ou superior e clique em **Run ▶**.
+1. Clone o repositório e abra a pasta no Android Studio (**File > Open**).
+2. Aguarde o *Gradle Sync* terminar (na primeira vez ele baixa o Gradle, o JDK e as dependências).
+3. Selecione um emulador ou celular e clique em **Run ▶**.
+
+**Se o Gradle Sync falhar por causa do JDK** (mensagem citando Java, JDK ou "Gradle JVM"):
+abra **File > Settings > Build, Execution, Deployment > Build Tools > Gradle**, escolha em
+**Gradle JDK** a opção do JDK 25 (por exemplo, *jbr-25* ou *Embedded JDK*), clique em **OK** e depois
+em **File > Sync Project with Gradle Files**.
 
 Pela linha de comando: `./gradlew installDebug` (Linux/macOS) ou `gradlew.bat installDebug` (Windows).
 Testes: `./gradlew testDebugUnitTest`.

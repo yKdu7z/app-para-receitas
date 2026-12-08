@@ -47,7 +47,6 @@
     <string name="ingredientes">Ingredientes</string>
     <string name="modo_preparo">Modo de preparo</string>
     <string name="dica">Dica</string>
-    <string name="a_gosto">a gosto</string>
     <string name="contador_ingredientes">%1$d de %2$d separados</string>
     <string name="ingredientes_completos">Tudo separado</string>
     <string name="passo_numero">Passo %d</string>

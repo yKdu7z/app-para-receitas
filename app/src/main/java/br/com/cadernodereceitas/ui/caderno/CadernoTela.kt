@@ -202,7 +202,7 @@ private fun ItemReceita(receita: Receita, onClick: () -> Unit, onAlternarFavorit
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-        leadingContent = { CapaReceita(receita.foto, receita.nome, receita.categoria) },
+        leadingContent = { CapaReceita(receita.fotoUrl, receita.nome, receita.categoria) },
         headlineContent = {
             Text(receita.nome, maxLines = 2, overflow = TextOverflow.Ellipsis)
         },

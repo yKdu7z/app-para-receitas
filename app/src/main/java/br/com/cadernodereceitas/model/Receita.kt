@@ -4,9 +4,13 @@ enum class Categoria { SALGADOS, DOCES, BEBIDAS }
 
 data class Ingrediente(
     val nome: String,
-    // null quando o ingrediente vai "a gosto"
-    val quantidade: String? = null,
-)
+    // Sem quantidade informada, o ingrediente vai "a gosto"
+    val quantidade: String = A_GOSTO,
+) {
+    companion object {
+        const val A_GOSTO = "a gosto"
+    }
+}
 
 data class Receita(
     val id: Long = 0,
@@ -19,10 +23,10 @@ data class Receita(
     val passos: List<String>,
     val dica: String? = null,
     val favorita: Boolean = false,
-    // Caminho de arquivo local (foto escolhida pelo usuário) ou URL (receita importada)
-    val foto: String? = null,
+    // Endereço da foto: arquivo local ("file:...") escolhido pelo usuário ou URL da receita importada
+    val fotoUrl: String? = null,
     // id da receita na TheMealDB quando ela foi salva pela aba Descobrir
-    val idOrigem: String? = null,
+    val idTheMealDb: String? = null,
 )
 
 /** Item da lista de resultados da aba Descobrir. */
@@ -43,4 +47,16 @@ data class DetalheDescoberta(
     val origem: String?,
     val ingredientes: List<Ingrediente>,
     val passos: List<String>,
+)
+
+/** Converte a receita encontrada na internet em uma receita do caderno, pronta para ser salva. */
+fun DetalheDescoberta.paraReceita() = Receita(
+    nome = nome,
+    categoria = if (categoria.equals("Dessert", ignoreCase = true)) Categoria.DOCES else Categoria.SALGADOS,
+    tempoPreparoMin = null,
+    rendimento = null,
+    ingredientes = ingredientes,
+    passos = passos,
+    fotoUrl = fotoUrl,
+    idTheMealDb = id,
 )

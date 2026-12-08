@@ -2,6 +2,7 @@ package br.com.cadernodereceitas.data.remoto
 
 import br.com.cadernodereceitas.model.Categoria
 import br.com.cadernodereceitas.model.Ingrediente
+import br.com.cadernodereceitas.model.paraReceita
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
@@ -40,12 +41,18 @@ class MealDtoTest {
     }
 
     @Test
-    fun `sobremesa vira doce e o id de origem e guardado`() {
+    fun `sobremesa vira doce e o id da TheMealDB e guardado`() {
         val receita = MealDto.de(flan)!!.paraDetalhe().paraReceita()
         assertEquals(Categoria.DOCES, receita.categoria)
-        assertEquals("53322", receita.idOrigem)
+        assertEquals("53322", receita.idTheMealDb)
         assertNull(receita.tempoPreparoMin)
         assertEquals(Ingrediente("Sugar", "100g"), receita.ingredientes.first())
+    }
+
+    @Test
+    fun `ingrediente sem medida vira a gosto`() {
+        val detalhe = MealDto.de(flan)!!.paraDetalhe()
+        assertEquals(Ingrediente("Dulce de leche", Ingrediente.A_GOSTO), detalhe.ingredientes[1])
     }
 
     @Test

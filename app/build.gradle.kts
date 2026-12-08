@@ -7,12 +7,13 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Chave da TheMealDB lida do local.properties (fora do git). Sem ela, usa a chave pública de testes "1".
-val propriedadesLocais = Properties().apply {
-    val arquivo = rootProject.file("local.properties")
+// Chave da TheMealDB lida do secrets.properties, na raiz do projeto (está no .gitignore, nunca vai para o git).
+// Sem o arquivo, usa a chave pública de testes "1" que a própria TheMealDB divulga, então o projeto compila sem configuração.
+val segredos = Properties().apply {
+    val arquivo = rootProject.file("secrets.properties")
     if (arquivo.exists()) arquivo.inputStream().use { load(it) }
 }
-val chaveMealDb: String = propriedadesLocais.getProperty("MEALDB_API_KEY") ?: "1"
+val chaveMealDb: String = segredos.getProperty("MEALDB_API_KEY")?.trim()?.takeIf { it.isNotEmpty() } ?: "1"
 
 android {
     namespace = "br.com.cadernodereceitas"

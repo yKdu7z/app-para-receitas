@@ -1,6 +1,8 @@
 *.iml
 .gradle/
 /local.properties
+# Chaves de API e outras credenciais (ver secrets.properties.example)
+secrets.properties
 /.idea/
 .DS_Store
 /build/
